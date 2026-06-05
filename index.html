@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадебное Приглашение — Иван да Анна</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем красивые и читаемые старославянские / рукописные шрифты -->
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ЭКРАН 1: Обложка сказки -->
+    <div id="welcome-screen" class="cover-bg">
+        <div class="cover-content-wrapper">
+            <div class="cover-content">
+                <h1 class="fairy-tale-title">В некотором царстве...</h1>
+                <p class="fairy-tale-subtitle">Сказ о вечной любви</p>
+                <button id="open-btn" onclick="openInvitation()">Получить приглашение</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: Само приглашение -->
+    <div id="main-content" class="hidden">
+        
+        <!-- МУЗЫКАЛЬНЫЙ ТЕГ -->
+        <audio id="bg-music" src="music.mp3" loop></audio>
+
+        <!-- Кнопка выключения звука -->
+        <button id="mute-btn" onclick="toggleMusic()">🔊</button>
+
+        <div class="parchment-scroll">
+            <div class="slavic-border-top"></div>
+            
+            <!-- Блок 1: Главный анонс -->
+            <section class="tale-block headline">
+                <h2>Приглашаем тебя на нашу свадьбу</h2>
+                <h1 class="names">Иван & Анна</h1>
+                <p class="main-text">
+                    Мы рады сообщить, что <strong>21.08.2026</strong> состоится самое главное событие в нашей жизни — день нашей свадьбы! 
+                    Приглашаем Вас разделить с нами радость этого незабываемого дня.
+                </p>
+            </section>
+
+            <!-- Блок 2: Счётчик времени -->
+            <section class="tale-block">
+                <h3 class="block-title">До пира великого осталось:</h3>
+                <div id="countdown" class="timer">
+                    <div class="timer-item"><span id="days">00</span><p>дней</p></div>
+                    <div class="timer-item"><span id="hours">00</span><p>часов</p></div>
+                    <div class="timer-item"><span id="minutes">00</span><p>минут</p></div>
+                    <div class="timer-item"><span id="seconds">00</span><p>секунд</p></div>
+                </div>
+            </section>
+
+            <!-- Блок 3: Фотография молодых -->
+            <section class="tale-block photo-container">
+                <img src="lovers.jpg" alt="Иван и Анна" class="wedding-photo">
+            </section>
+
+            <!-- Блок 4: Место проведения и адрес -->
+            <section class="tale-block location-info">
+                <h3 class="block-title">Где пир проходить будет</h3>
+                <p class="address-text">🏰 г. Краснодар, ул. Сормовская, 132</p>
+                <p class="place-name">«Казачий Хутор»</p>
+            </section>
+
+            <!-- Блок 5: Расписание дня -->
+            <section class="tale-block schedule-info">
+                <h3 class="block-title">Свадебное расписание</h3>
+                <div class="timeline">
+                    <div class="timeline-row">
+                        <span class="time">16:00</span>
+                        <span class="event">Встреча дорогих гостей</span>
+                    </div>
+                    <div class="timeline-row">
+                        <span class="time">17:00</span>
+                        <span class="event">Начало торжества великого</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок 6: Пожелания к подаркам -->
+            <section class="tale-block gifts-info">
+                <h3 class="block-title">Пожелания гостям</h3>
+                <p class="gift-text">
+                    «Приятным подарком для нас вместо цветов будет бутылка вашего любимого вина, 
+                    которую мы откроем на ближайшем празднике».
+                </p>
+            </section>
+
+            <!-- Блок 7: Безотказная Карта-картинка с навигатором -->
+            <section class="tale-block map-section">
+                <h3 class="block-title">Карта пути-дорожки</h3>
+                <div class="map-container" style="margin-bottom: 20px;">
+                    <!-- ПОДСТАВЬТЕ СЮДА СВОЙ СКРИНШОТ КАРТЫ: назовите его map-preview.jpg и положите в папку к коду -->
+                    <img src="map-preview.jpg" alt="Схема проезда к Казачьему Хутору" class="wedding-photo" style="border: 4px solid #e6ca97; width: 100%; height: auto; display: block; margin: 0 auto;">
+                </div>
+                
+                <!-- Прямая ссылка по точным географическим координатам ресторана (Никакого Дзена!) -->
+                <a href="https://yandex.ru Хутор Краснодар Сормовская 132" target="_blank" rel="noopener noreferrer" class="nav-btn" style="
+                    display: inline-block;
+                    padding: 14px 28px;
+                    font-size: 16px;
+                    font-family: 'Ruslan Display', cursive;
+                    background-color: #d4af37;
+                    color: #8b0000;
+                    border: 2px solid #8b0000;
+                    text-decoration: none;
+                    font-weight: bold;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    transition: 0.3s;
+                    cursor: pointer;
+                ">
+                    🗺️ Открыть карту и навигатор
+                </a>
+            </section>
+
+            <div class="slavic-border-bottom"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
